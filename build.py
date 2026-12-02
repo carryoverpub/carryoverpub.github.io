@@ -1,6 +1,7 @@
 """Build index.html from template.html and data/figures.json. No number is typed here: DATA is the extracted
 figures file, whose MANIFEST names the summary file and sha behind each series. Refuses if figures.json's sha differs
-from the one MANIFEST records.
+from the one MANIFEST records. The sha is taken with CRLF line ends read as LF, so a checkout with either line ending
+gives the same value.
     python build.py            -> index.html (full document, for GitHub Pages)
     python build.py --artifact PATH -> body-only copy for a claude.ai artifact preview
 """
@@ -9,7 +10,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 fig = open(os.path.join(H, "data", "figures.json"), "rb").read()
 man = open(os.path.join(H, "data", "MANIFEST"), encoding="utf-8").read()
 want = [l.split()[-1] for l in man.splitlines() if l.startswith("figures.json")][0]
-got = hashlib.sha256(fig).hexdigest()[:12]
+got = hashlib.sha256(fig.replace(b"\r\n", b"\n")).hexdigest()[:12]
 if got != want:
     sys.exit(f"REFUSE: data/figures.json sha {got} != MANIFEST {want}")
 data = json.loads(fig)
