@@ -1,8 +1,9 @@
-"""Build index.html from template.html and data/figures.json. No number is typed here: DATA is the extracted
-figures file, whose MANIFEST names the summary file and sha behind each series. Refuses if figures.json's sha differs
-from the one MANIFEST records. The sha is taken with CRLF line ends read as LF, so a checkout with either line ending
-gives the same value.
+"""Build index.html from template.html and the head lines below. The page shows nothing from data/figures.json: its
+figures were removed on 2026-11-14. The build still refuses if figures.json's sha differs from the one data/MANIFEST
+records. The sha is taken with CRLF line ends read as LF, so a checkout with either line ending gives the same value.
     python build.py            -> index.html (full document, for GitHub Pages)
+    python build.py --check    -> writes nothing; exit 1 unless the committed index.html, with CRLF line ends
+                                  read as LF, is the page this script makes
     python build.py --artifact PATH -> body-only copy for a claude.ai artifact preview
 """
 import hashlib, json, os, sys
@@ -31,5 +32,11 @@ else:
             '<meta name="description" content="What a reused KV cache does to the model that reads it, across agent handoffs and policy updates.">\n')
     page = body.replace("<!--HEAD-->\n", head).replace("<!--ARTIFACT-META-->\n", "").replace("<!--/HEAD-->\n", "</head>\n<body>\n") + "</body>\n</html>\n"
     out = os.path.join(H, "index.html")
-    open(out, "w", encoding="utf-8", newline="\n").write(page)
-    print("index.html", len(page), "bytes; figures.json", got)
+    if len(sys.argv) > 1 and sys.argv[1] == "--check":
+        have = open(out, "rb").read().replace(b"\r\n", b"\n") if os.path.isfile(out) else None
+        if have != page.encode("utf-8"):
+            sys.exit("REFUSE: index.html is not what build.py makes")
+        print("index.html is what build.py makes")
+    else:
+        open(out, "w", encoding="utf-8", newline="\n").write(page)
+        print("index.html", len(page), "bytes; figures.json", got)
