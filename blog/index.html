@@ -9,12 +9,7 @@
 <meta property="og:title" content="Carryover: when a model&#x27;s memory no longer fits what it reads">
 <meta property="og:description" content="A model reads working memory from an earlier computation after the text or the model&#x27;s weights have changed. The resulting shift in its next-word predictions is a carryover effect. We measured it at handoffs between agent stages and across training.">
 <meta property="og:url" content="https://carryover.pub/blog/">
-<meta property="og:image" content="https://carryover.pub/blog/cover/carryover-cover-og-1200x630-light.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Carryover: when a model's memory no longer fits what it reads. A tilted plane with a context axis and a weights axis, marking a fresh cache, memory the reader’s own model wrote, which passes, and memory a smaller model wrote, which fails.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://carryover.pub/blog/cover/carryover-cover-og-1200x630-light.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -125,16 +120,9 @@ html[data-skin="styled"] .post h2{font-size:1.5rem;font-weight:500}
 .appendix{max-width:680px;margin:64px auto 0;padding-top:24px;border-top:1px solid var(--rule)}
 .appendix p{font-size:15px}
 pre.citation{max-width:680px;margin:0 auto 18px;padding:16px;background:var(--layer);font-family:var(--mono);font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-.hero{margin:0;padding:0;width:100%;overflow:hidden;line-height:0}
-.hero-img{display:none}
 .pl[data-f="lexend"]{display:none}
 html[data-font="lexend"] .pl[data-f="inter"]{display:none}
 html[data-font="lexend"] .pl[data-f="lexend"]{display:inline}
-.hero-img img{display:block;width:100%;height:auto;border-radius:0}
-html[data-mode="light"][data-font="inter"] .hero-img[data-m="light"][data-f="inter"],
-html[data-mode="light"][data-font="lexend"] .hero-img[data-m="light"][data-f="lexend"],
-html[data-mode="dark"][data-font="inter"] .hero-img[data-m="dark"][data-f="inter"],
-html[data-mode="dark"][data-font="lexend"] .hero-img[data-m="dark"][data-f="lexend"]{display:block}
 .bar .right{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:640px){.bar .hm{display:none}.bar .in{gap:8px}.bar .seg button{padding:7px 10px}}
 .post aside.side{max-width:680px;margin:0 auto 24px;padding-left:18px;border-left:2px solid var(--rule);font-size:15px;line-height:1.6;color:var(--ink2)}
@@ -152,7 +140,6 @@ html[data-font="lexend"] .post p,html[data-font="lexend"] .post li{font-size:16p
 <a class="home" href="../" target="_blank" rel="noopener">Carryover<span class="hm"> · the paper</span></a>
 <div class="right"><div class="seg" role="group" aria-label="Font"><button type="button" data-set="font" data-val="inter" aria-pressed="true">Inter</button><button type="button" data-set="font" data-val="lexend" aria-pressed="false">Lexend</button></div><div class="seg" role="group" aria-label="Theme"><button type="button" data-set="mode" data-val="light" aria-pressed="true">Light</button><button type="button" data-set="mode" data-val="dark" aria-pressed="false">Dark</button></div></div>
 </div></div>
-<div class="hero"><picture class="hero-img" data-m="light" data-f="inter"><source media="(max-width:640px)" srcset="cover/carryover-cover-1200x1500-light-mobile.png?v=c6345c9f" width="1200" height="1500"><img src="cover/carryover-cover-header-2400x1000-light.png?v=8d9036ac" width="2400" height="1000" alt="Carryover cover: a tilted plane with a context axis and a weights axis. A fresh cache has no drift. When the reader’s own model wrote the memory, the Oracle excludes 0% and it passes; when a smaller model wrote it, the Oracle excludes 96% and it fails."></picture><picture class="hero-img" data-m="light" data-f="lexend"><source media="(max-width:640px)" srcset="cover/carryover-cover-1200x1500-light-lexend-mobile.png?v=fa27dbb4" width="1200" height="1500"><img src="cover/carryover-cover-header-2400x1000-light-lexend.png?v=cde481a7" width="2400" height="1000" alt="Carryover cover: a tilted plane with a context axis and a weights axis. A fresh cache has no drift. When the reader’s own model wrote the memory, the Oracle excludes 0% and it passes; when a smaller model wrote it, the Oracle excludes 96% and it fails." loading="lazy"></picture><picture class="hero-img" data-m="dark" data-f="inter"><source media="(max-width:640px)" srcset="cover/carryover-cover-1200x1500-dark-mobile.png?v=49bdda49" width="1200" height="1500"><img src="cover/carryover-cover-header-2400x1000-dark.png?v=1d59aba3" width="2400" height="1000" alt="Carryover cover: a tilted plane with a context axis and a weights axis. A fresh cache has no drift. When the reader’s own model wrote the memory, the Oracle excludes 0% and it passes; when a smaller model wrote it, the Oracle excludes 96% and it fails." loading="lazy"></picture><picture class="hero-img" data-m="dark" data-f="lexend"><source media="(max-width:640px)" srcset="cover/carryover-cover-1200x1500-dark-lexend-mobile.png?v=c6b05147" width="1200" height="1500"><img src="cover/carryover-cover-header-2400x1000-dark-lexend.png?v=dfbdf01f" width="2400" height="1000" alt="Carryover cover: a tilted plane with a context axis and a weights axis. A fresh cache has no drift. When the reader’s own model wrote the memory, the Oracle excludes 0% and it passes; when a smaller model wrote it, the Oracle excludes 96% and it fails." loading="lazy"></picture></div>
 <main class="post">
 <h1>Carryover: when a model&#x27;s memory no longer fits what it reads</h1>
 <div class="byline">
